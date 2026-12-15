@@ -1,0 +1,1 @@
+{"name":"wmnms-frontend","version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"tsc -b && vite build"},"dependencies":{"@vitejs/plugin-react":"latest","lucide-react":"latest","react":"latest","react-dom":"latest","recharts":"latest","typescript":"latest","vite":"latest"},"devDependencies":{"@types/react":"^19.3.4","@types/react-dom":"^19.3.0"}}

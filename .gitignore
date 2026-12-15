@@ -1,0 +1,19 @@
+# Local environment variables (keep the documented example)
+.env
+.env.*
+!.env.example
+
+# Build outputs and installed packages
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Local IDE and operating system files
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

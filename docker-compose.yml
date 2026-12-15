@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-wmnms}
+      POSTGRES_USER: ${POSTGRES_USER:-wmnms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wmnms_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    command: ["postgres", "-c", "shared_preload_libraries="]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://wmnms:wmnms_local@db:5432/wmnms}
+      APP_BIND: 0.0.0.0:8080
+      SESSION_SECRET: ${SESSION_SECRET:-replace-this-local-development-secret}
+    ports: ["8080:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./database/migrations:/migrations:ro
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8080/api/v1}
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  postgres_data:
